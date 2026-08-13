@@ -464,9 +464,39 @@ impl RegImmShift {
 
 /// a struct describing an `arm` register.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
-#[repr(transparent)]
-pub struct Reg {
-    bits: u8
+pub enum Reg {
+    /// R0
+    R0,
+    /// R1
+    R1,
+    /// R2
+    R2,
+    /// R3
+    R3,
+    /// R4
+    R4,
+    /// R5
+    R5,
+    /// R6
+    R6,
+    /// R7
+    R7,
+    /// R8
+    R8,
+    /// R9
+    R9,
+    /// R10
+    R10,
+    /// R11
+    R11,
+    /// R12
+    R12,
+    /// SP
+    SP,
+    /// LR
+    LR,
+    /// PC
+    PC,
 }
 
 impl Reg {
@@ -542,16 +572,48 @@ impl Reg {
     /// panics if `bits` is out of range (16 or above).
     #[inline]
     pub fn from_u8(bits: u8) -> Reg {
-        if bits > 0b1111 {
-            panic!("register number out of range");
+        match bits {
+            0 => Reg::R0,
+            1 => Reg::R1,
+            2 => Reg::R2,
+            3 => Reg::R3,
+            4 => Reg::R4,
+            5 => Reg::R5,
+            6 => Reg::R6,
+            7 => Reg::R7,
+            8 => Reg::R8,
+            9 => Reg::R9,
+            10 => Reg::R10,
+            11 => Reg::R11,
+            12 => Reg::R12,
+            13 => Reg::SP,
+            14 => Reg::LR,
+            15 => Reg::PC,
+            _ => panic!("register number out of range"),
         }
-
-        Reg { bits }
     }
 
     /// get the number of this register. the returned value will be between 0 and 15.
-    pub fn number(&self) -> u8 {
-        self.bits
+    pub fn number(self) -> u8 {
+        match self {
+            Reg::R0 => 0,
+            Reg::R1 => 1,
+            Reg::R2 => 2,
+            Reg::R3 => 3,
+            Reg::R4 => 4,
+            Reg::R5 => 5,
+            Reg::R6 => 6,
+            Reg::R7 => 7,
+            Reg::R8 => 8,
+            Reg::R9 => 9,
+            Reg::R10 => 10,
+            Reg::R11 => 11,
+            Reg::R12 => 12,
+            Reg::SP => 13,
+            Reg::LR => 14,
+            Reg::PC => 15,
+            _ => panic!("register number out of range"),
+        }
     }
 }
 

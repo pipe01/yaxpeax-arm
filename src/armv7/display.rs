@@ -401,7 +401,7 @@ pub(crate) fn visit_inst<T: DisplaySink>(instr: &Instruction, out: &mut T) -> fm
         Opcode::LDR => {
             match instr.operands {
                 // TODO: should this be PostindexOffset?
-                [Operand::Reg(Rt), Operand::RegDerefPostindexOffset(Reg { bits: 13 }, 4, true, false), Operand::Nothing, Operand::Nothing] => {
+                [Operand::Reg(Rt), Operand::RegDerefPostindexOffset(Reg::SP, 4, true, false), Operand::Nothing, Operand::Nothing] => {
                     out.span_start_opcode();
                     instr.write_conditioned_opcode(&Opcode::POP, out)?;
                     out.span_end_opcode();
@@ -420,7 +420,7 @@ pub(crate) fn visit_inst<T: DisplaySink>(instr: &Instruction, out: &mut T) -> fm
         Opcode::STR => {
             match instr.operands {
                 // TODO: should this be PreindexOffset?
-                [Operand::Reg(Rt), Operand::RegDerefPreindexOffset(Reg { bits: 13 }, 4, false, true), Operand::Nothing, Operand::Nothing] => {
+                [Operand::Reg(Rt), Operand::RegDerefPreindexOffset(Reg::SP, 4, false, true), Operand::Nothing, Operand::Nothing] => {
                     out.span_start_opcode();
                     instr.write_conditioned_opcode(&Opcode::PUSH, out)?;
                     out.span_end_opcode();
@@ -440,7 +440,7 @@ pub(crate) fn visit_inst<T: DisplaySink>(instr: &Instruction, out: &mut T) -> fm
         Opcode::LDM(true, false, false, _usermode) => {
             // TODO: what indicates usermode in the ARM syntax?
             match instr.operands {
-                [Operand::RegWBack(Reg { bits: 13 }, true), Operand::RegList(list), Operand::Nothing, Operand::Nothing] => {
+                [Operand::RegWBack(Reg::SP, true), Operand::RegList(list), Operand::Nothing, Operand::Nothing] => {
                     out.span_start_opcode();
                     instr.write_conditioned_opcode(&Opcode::POP, out)?;
                     out.span_end_opcode();
@@ -459,7 +459,7 @@ pub(crate) fn visit_inst<T: DisplaySink>(instr: &Instruction, out: &mut T) -> fm
         Opcode::STM(false, true, false, _usermode) => {
             // TODO: what indicates usermode in the ARM syntax?
             match instr.operands {
-                [Operand::RegWBack(Reg { bits: 13 }, true), Operand::RegList(list), Operand::Nothing, Operand::Nothing] => {
+                [Operand::RegWBack(Reg::SP, true), Operand::RegList(list), Operand::Nothing, Operand::Nothing] => {
                     out.span_start_opcode();
                     instr.write_conditioned_opcode(&Opcode::PUSH, out)?;
                     out.span_end_opcode();
